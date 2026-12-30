@@ -45,6 +45,11 @@ class LicenciasTest {
     }
 
     @Test
+    fun `el APK lleva dentro los mismos textos de licencia`() = listOf("LICENSE", "LICENCIAS.md").forEach {
+        assertEquals(File("../$it").readText(), File("src/main/assets/licencias/$it").readText())
+    }
+
+    @Test
     fun `la app lee el autor y la licencia`() {
         val config = ShaderJsonParser.parseConfig("balatro", fondos.getValue("balatro"), "codigo")
         assertTrue(config.autor, "LocalThunk" in config.autor)

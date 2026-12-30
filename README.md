@@ -16,6 +16,9 @@ Es una versión modificada de [ShaderWallpaper](https://github.com/dimitris-nik/
 
 Aquí se añaden las reacciones al móvil, «Mi lista», las paletas, la importación desde Shadertoy y doce fondos más: Aero, Aurora Vista, Colmena, Cristal, Dorfic, Facetas, Frutiger Waves, Glossy Gradients, Onda XMB, Panel gráfico, Plasma Waves y Trazos. Aero y Dorfic están hechos desde cero; los demás proceden de otros autores, casi todos de [Shadertoy](https://www.shadertoy.com/).
 
+## Instalarla
+Descarga el `.apk` de [Releases](https://github.com/Cristark02/shader-reactivo-publico/releases/latest) y ábrelo en el móvil (Android 7.0 o posterior). Android pedirá permiso para instalar apps de fuera de Play Store. Después, abre un fondo y pulsa «Poner de fondo».
+
 ## A qué reacciona cada fondo
 
 | Fondo | Noche, sol o modo oscuro | Cargador | Linterna |

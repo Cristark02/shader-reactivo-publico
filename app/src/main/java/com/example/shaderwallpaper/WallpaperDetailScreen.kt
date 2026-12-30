@@ -40,12 +40,15 @@ fun WallpaperDetailScreen(
     var showFullscreen by remember { mutableStateOf(false) }
     // Pestaña abierta del selector de colores: false, la clara; true, la oscura. Null: cerrado
     var paletaAbierta by remember { mutableStateOf<Boolean?>(null) }
+    // Panel de paletas abierto: el fondo con lo que se está probando. No se guarda hasta confirmar
+    var probando by remember { mutableStateOf<ShaderConfig?>(null) }
+    var enLasDos by remember { mutableStateOf(true) }
     var showInfoDialog by remember { mutableStateOf(false) }
     val lector = LocalLectorMovil.current
     // Null: la vista previa sigue al móvil. No se guarda: al salir del editor se acaba
     var simulacion by remember { mutableStateOf<Simulacion?>(null) }
     // Con el selector abierto se ve la paleta que se está tocando, no la del modo del móvil
-    val configVista = config.copy(vistaOscura = paletaAbierta)
+    val configVista = (probando ?: config).copy(vistaOscura = paletaAbierta)
     val sistemaOscuro = isSystemInDarkTheme()
     // En los fondos que siguen al sol, la segunda paleta es la de noche
     fun pestanaDeAhora() = when (config.reaccionPaletas) {
@@ -78,7 +81,9 @@ fun WallpaperDetailScreen(
         )
     }
 
-    BackHandler(enabled = paletaAbierta != null) { paletaAbierta = null }
+    BackHandler(enabled = paletaAbierta != null) {
+        if (probando != null) probando = null else paletaAbierta = null
+    }
 
     if (showInfoDialog) {
         WallpaperInfoDialog(
@@ -128,6 +133,7 @@ fun WallpaperDetailScreen(
                     if (config.colorParams.isNotEmpty()) {
                         IconButton(
                             onClick = {
+                                probando = null
                                 paletaAbierta = when {
                                     paletaAbierta != null -> null
                                     else -> pestanaDeAhora()
@@ -160,8 +166,9 @@ fun WallpaperDetailScreen(
                         ponerDeFondo(context)
                     },
                     // Uno importado, solo cuando se sabe que se puede dibujar
-                    enabled = !config.importado ||
-                        (revision != null && revision.error == null && !revision.bloqueado),
+                    // Con una paleta a medio elegir no: guardaría los colores de antes
+                    enabled = probando == null && (!config.importado ||
+                        (revision != null && revision.error == null && !revision.bloqueado)),
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(Icons.Filled.Wallpaper, contentDescription = null)
@@ -200,12 +207,34 @@ fun WallpaperDetailScreen(
             }
 
             paletaAbierta?.let { oscuro ->
+                probando?.let { prueba ->
+                    PanelPaletas(
+                        config = prueba,
+                        original = config,
+                        oscuro = oscuro,
+                        ambas = enLasDos,
+                        onModo = { paletaAbierta = it },
+                        onAmbas = { enLasDos = it },
+                        onProbar = {
+                            probando = if (enLasDos) prueba.conPaletaEnTodo(it) else prueba.conPaleta(it, oscuro)
+                        },
+                        onUsar = {
+                            viewModel.ponerColores(prueba)
+                            probando = null
+                        },
+                        onCancelar = { probando = null },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(0.45f)
+                    )
+                    return@Column
+                }
                 PanelColores(
                     config = config,
                     oscuro = oscuro,
                     onPaleta = { paletaAbierta = it },
                     onColor = { key, color -> viewModel.updateColorParam(key, color, oscuro) },
-                    onPreparada = { viewModel.ponerPaleta(it, oscuro) },
+                    onPaletas = { probando = config },
                     onRestaurar = { viewModel.restaurarColores(oscuro) },
                     onCerrar = { paletaAbierta = null },
                     modifier = Modifier

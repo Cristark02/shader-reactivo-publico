@@ -22,16 +22,19 @@
     },
     "color1": {
       "type": "color",
+      "role": "main",
       "default": "#20988C",
       "description": "Background, bottom"
     },
     "color2": {
       "type": "color",
+      "role": "second",
       "default": "#308C3E",
       "description": "Background, top"
     },
     "color3": {
       "type": "color",
+      "role": "blend", "role_dark": "accent",
       "default": "#80F827",
       "description": "Light"
     }

@@ -22,11 +22,13 @@
     },
     "water_color": {
       "type": "color",
+      "role": "second",
       "default": "#005980",
       "description": "Water"
     },
     "light_color": {
       "type": "color",
+      "role": "blend", "role_dark": "accent",
       "default": "#FFFFFF",
       "description": "Ripples"
     }

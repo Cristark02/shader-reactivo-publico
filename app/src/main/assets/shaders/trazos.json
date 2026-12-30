@@ -15,16 +15,19 @@
     },
     "background_color": {
       "type": "color",
+      "role": "main", "role_dark": "second",
       "default": "#EFE0C8",
       "description": "Background"
     },
     "cold_color": {
       "type": "color",
+      "role": "second", "role_dark": "main",
       "default": "#7A2340",
       "description": "Cold tone"
     },
     "warm_color": {
       "type": "color",
+      "role": "accent",
       "default": "#EE7A22",
       "description": "Warm tone"
     }

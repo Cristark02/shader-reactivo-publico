@@ -22,16 +22,19 @@
     },
     "color1": {
       "type": "color",
+      "role": "main",
       "default": "#9C43FE",
       "description": "Primary Color"
     },
     "color2": {
       "type": "color",
+      "role": "accent",
       "default": "#4CC2E9",
       "description": "Secondary Color"
     },
      "color3": {
        "type": "color",
+       "role": "second",
        "default": "#101499",
        "description": "Deep Accent Color"
      }

@@ -191,8 +191,10 @@ class WallpaperViewModel(application: Application) : AndroidViewModel(applicatio
     fun restaurarColores(oscuro: Boolean) =
         _shaderConfig.update { it.conColoresOriginales(oscuro) }
 
-    fun ponerPaleta(paleta: Paleta, oscuro: Boolean) =
-        _shaderConfig.update { it.conPaleta(paleta, oscuro) }
+    /** Copia los colores de [elegido], que es el mismo fondo con otra paleta. */
+    fun ponerColores(elegido: ShaderConfig) = _shaderConfig.update {
+        if (it.shaderId == elegido.shaderId) it.copy(colorParams = elegido.colorParams) else it
+    }
 
     /**
      * Enciende o apaga una reacción. A diferencia de los demás ajustes se guarda al momento: si

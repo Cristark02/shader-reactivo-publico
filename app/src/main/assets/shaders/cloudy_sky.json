@@ -17,11 +17,13 @@
     },
     "sky_color": {
       "type": "color",
+      "role": "main", "role_dark": "second",
       "default": "#66B3FF",
       "description": "Sky"
     },
     "cloud_color": {
       "type": "color",
+      "role": "accent",
       "default": "#FFFFD1",
       "description": "Clouds"
     }

@@ -17,11 +17,13 @@
     },
     "wall1_color": {
       "type": "color",
+      "role": "main",
       "default": "#7B5AF3",
       "description": "Wall 1"
     },
     "wall2_color": {
       "type": "color",
+      "role": "second", "role_dark": "accent",
       "default": "#CA945A",
       "description": "Wall 2"
     }

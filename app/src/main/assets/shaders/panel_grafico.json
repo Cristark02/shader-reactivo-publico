@@ -22,11 +22,13 @@
     },
     "background_color": {
       "type": "color",
+      "role": "main", "role_dark": "second",
       "default": "#C3C5C8",
       "description": "Background"
     },
     "stroke_color": {
       "type": "color",
+      "role": "accent",
       "default": "#F26A12",
       "description": "Strokes"
     }

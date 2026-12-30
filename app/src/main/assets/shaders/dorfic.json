@@ -22,16 +22,19 @@
     },
     "color1": {
       "type": "color",
+      "role": "main", "role_dark": "second",
       "default": "#F3F3F1",
       "description": "Background"
     },
     "color2": {
       "type": "color",
+      "role": "accent",
       "default": "#FF7A1A",
       "description": "Orange"
     },
     "color3": {
       "type": "color",
+      "role": "second",
       "default": "#E0301E",
       "description": "Red"
     }

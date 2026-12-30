@@ -56,7 +56,10 @@ object ShaderJsonParser {
                 val defaultHex = varObj.getString("default")
                 colorParams[key] = ShaderColorParam(
                     requireNotNull(leerColor(defaultHex)) { "color no válido: $defaultHex" },
-                    acento = varObj.optBoolean("accent")
+                    acento = varObj.optBoolean("accent"),
+                    papel = leerPapel(varObj, "role", avisar),
+                    papelOscuro = leerPapel(varObj, "role_dark", avisar),
+                    gamma = varObj.optDouble("gamma", 1.0).toFloat()
                 )
             } else if (type == "tint") {
                 val tono = varObj.optDouble("hue", 0.0).toFloat()
@@ -81,6 +84,13 @@ object ShaderJsonParser {
             reacciones = leerReacciones(json, colorParams.keys, avisar),
             escala = leerEscala(json, avisar)
         )
+    }
+
+    private fun leerPapel(variable: JSONObject, clave: String, avisar: (String) -> Unit): Papel? {
+        if (!variable.has(clave)) return null
+        val pedido = variable.optString(clave)
+        return Papel.entries.find { it.clave == pedido }
+            .also { if (it == null) avisar("$clave no válido: $pedido") }
     }
 
     private fun leerEscala(json: JSONObject, avisar: (String) -> Unit): Float {

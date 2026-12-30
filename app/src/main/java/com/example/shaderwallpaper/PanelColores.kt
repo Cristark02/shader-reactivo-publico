@@ -2,11 +2,12 @@ package com.example.shaderwallpaper
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -23,14 +24,13 @@ import java.util.Locale
  *
  * @param oscuro la pestaña abierta.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PanelColores(
     config: ShaderConfig,
     oscuro: Boolean,
     onPaleta: (Boolean) -> Unit,
     onColor: (String, Color) -> Unit,
-    onPreparada: (Paleta) -> Unit,
+    onPaletas: () -> Unit,
     onRestaurar: () -> Unit,
     onCerrar: () -> Unit,
     modifier: Modifier = Modifier
@@ -38,20 +38,7 @@ fun PanelColores(
     val doble = config.reaccionPaletas
     val deNoche = doble == Reaccion.NIGHT
     Column(modifier.padding(horizontal = 20.dp)) {
-        if (doble != null) {
-            PrimaryTabRow(selectedTabIndex = if (oscuro) 1 else 0) {
-                Tab(
-                    selected = !oscuro,
-                    onClick = { onPaleta(false) },
-                    text = { Text(stringResource(if (deNoche) R.string.colores_dia else R.string.colores_claro)) }
-                )
-                Tab(
-                    selected = oscuro,
-                    onClick = { onPaleta(true) },
-                    text = { Text(stringResource(if (deNoche) R.string.colores_noche else R.string.colores_oscuro)) }
-                )
-            }
-        }
+        if (doble != null) PestanasModo(deNoche, oscuro, onPaleta)
         // Cada pestaña empieza por arriba
         key(oscuro) {
             Column(
@@ -62,7 +49,15 @@ fun PanelColores(
                     .padding(vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(24.dp)
             ) {
-                PaletasPreparadas(config, oscuro, onPreparada)
+                val puesta = config.paletaPuesta(oscuro)
+                OutlinedButton(onClick = onPaletas, modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.Filled.Palette, contentDescription = null, Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        if (puesta == null) stringResource(R.string.paletas)
+                        else stringResource(R.string.paletas_con, stringResource(puesta.etiqueta))
+                    )
+                }
                 if (oscuro && doble in config.apagadas) {
                     Text(
                         stringResource(
@@ -99,33 +94,26 @@ fun PanelColores(
     }
 }
 
-/** Las cuatro paletas ya hechas, con los colores que pondría cada una en este fondo. */
+/** Claro y oscuro o, en los fondos que siguen al sol, día y noche. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PaletasPreparadas(config: ShaderConfig, oscuro: Boolean, onPreparada: (Paleta) -> Unit) {
-    val puesta = config.paletaPuesta(oscuro)
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(5.dp),
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
-    ) {
-        Paleta.entries.forEach { paleta ->
-            FilterChip(
-                selected = paleta == puesta,
-                onClick = { onPreparada(paleta) },
-                label = { Text(stringResource(paleta.etiqueta)) },
-                leadingIcon = {
-                    Row(horizontalArrangement = Arrangement.spacedBy((-3).dp)) {
-                        muestras(config.conPaleta(paleta, oscuro), oscuro).forEach {
-                            Box(Modifier.size(11.dp).clip(CircleShape).background(it)
-                                .border(0.5.dp, MaterialTheme.colorScheme.outline, CircleShape))
-                        }
-                    }
-                }
-            )
-        }
+internal fun PestanasModo(deNoche: Boolean, oscuro: Boolean, onCambio: (Boolean) -> Unit) {
+    PrimaryTabRow(selectedTabIndex = if (oscuro) 1 else 0) {
+        Tab(
+            selected = !oscuro,
+            onClick = { onCambio(false) },
+            text = { Text(stringResource(if (deNoche) R.string.colores_dia else R.string.colores_claro)) }
+        )
+        Tab(
+            selected = oscuro,
+            onClick = { onCambio(true) },
+            text = { Text(stringResource(if (deNoche) R.string.colores_noche else R.string.colores_oscuro)) }
+        )
     }
 }
 
-private fun muestras(config: ShaderConfig, oscuro: Boolean): List<Color> =
+/** Los tres primeros colores del fondo, para enseñar cómo queda. */
+internal fun muestras(config: ShaderConfig, oscuro: Boolean): List<Color> =
     config.colores(oscuro).map { (clave, color) ->
         config.colorParams.getValue(clave).tinte?.let { muestra(it.de(oscuro), color) } ?: color
     }.take(3)

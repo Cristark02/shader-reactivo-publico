@@ -14,12 +14,14 @@
     },
     "color1": {
       "type": "color",
+      "role": "main",
       "default": "#FFFFFF",
       "accent": true,
       "description": "Neon 1 (white: rainbow)"
     },
     "color2": {
       "type": "color",
+      "role": "accent",
       "default": "#FFFFFF",
       "accent": true,
       "description": "Neon 2 (white: rainbow)"

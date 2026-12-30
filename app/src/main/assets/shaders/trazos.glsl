@@ -129,8 +129,10 @@ void main() {
     float n = snoise(vec3((uv * 16.0 + vec2(t, vaiven)) * 0.1, t * 0.1));
     float g = min(abs(n), 1.0);
     float m = smoothstep(0.0, 0.95, g);
-    vec3 col = mix(cold_color, warm_color, vec3(m, g * g * g, m));
-    col.b += 0.25 * smoothstep(0.05, 0.4, g) * (1.0 - smoothstep(0.45, 0.85, g)) * max(warm_color.r - cold_color.r, 0.0);
+    // Solo si el cálido es rojo o naranja: con un verde o un crema saldría morado
+    float granate = clamp((warm_color.r - warm_color.g) * 4.0 - 0.8, 0.0, 1.0);
+    vec3 col = mix(cold_color, warm_color, vec3(m, mix(m, g * g * g, granate), m));
+    col.b += granate * 0.25 * smoothstep(0.05, 0.4, g) * (1.0 - smoothstep(0.45, 0.85, g)) * max(warm_color.r - cold_color.r, 0.0);
 
     col = mix(background_color, col, trazo);
 

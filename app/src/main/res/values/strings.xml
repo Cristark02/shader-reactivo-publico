@@ -117,4 +117,34 @@
         <item quantity="one">%d selected</item>
         <item quantity="other">%d selected</item>
     </plurals>
+    <string name="grupo_basicas">Basic</string>
+    <string name="grupo_azules">Blues</string>
+    <string name="grupo_calidos">Warm</string>
+    <string name="grupo_verdes">Greens</string>
+    <string name="grupo_rosas">Pinks &amp; purples</string>
+    <string name="grupo_neutros">Neutrals</string>
+    <string name="paleta_azul">Blue</string>
+    <string name="paleta_cielo">Sky</string>
+    <string name="paleta_oceano">Ocean</string>
+    <string name="paleta_hielo">Ice</string>
+    <string name="paleta_atardecer">Sunset</string>
+    <string name="paleta_melocoton">Peach</string>
+    <string name="paleta_fuego">Fire</string>
+    <string name="paleta_arena">Sand</string>
+    <string name="paleta_verde">Green</string>
+    <string name="paleta_menta">Mint</string>
+    <string name="paleta_bosque">Forest</string>
+    <string name="paleta_lima">Lime</string>
+    <string name="paleta_rosa">Pink</string>
+    <string name="paleta_lavanda">Lavender</string>
+    <string name="paleta_vino">Wine</string>
+    <string name="paleta_neon">Neon</string>
+    <string name="paleta_grafito">Graphite</string>
+    <string name="paleta_cafe">Coffee</string>
+    <string name="paleta_perla">Pearl</string>
+    <string name="paleta_tinta">Ink</string>
+    <string name="paletas">Palettes</string>
+    <string name="paletas_con">Palettes · %1$s</string>
+    <string name="paletas_ambas">In both</string>
+    <string name="paletas_usar">Use</string>
 </resources>

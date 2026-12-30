@@ -21,41 +21,49 @@
     },
     "color1": {
       "type": "color",
+      "role": "accent",
       "default": "#FFBA89",
       "description": "Amber Yellow"
     },
     "color2": {
       "type": "color",
+      "role": "main",
       "default": "#3162EE",
       "description": "Deep Blue"
     },
     "color3": {
       "type": "color",
+      "role": "main",
       "default": "#F69292",
       "description": "Pink"
     },
     "color4": {
       "type": "color",
+      "role": "accent",
       "default": "#59f3e4",
       "description": "Cyan"
     },
     "color5": {
       "type": "color",
+      "role": "main",
       "default": "#6931F5",
       "description": "Purple Haze"
     },
     "color6": {
       "type": "color",
+      "role": "second",
       "default": "#202A32",
       "description": "Swampy Black"
     },
     "color7": {
       "type": "color",
+      "role": "second",
       "default": "#E93334",
       "description": "Persimmon Orange"
     },
     "color8": {
       "type": "color",
+      "role": "second",
       "default": "#E9A04B",
       "description": "Dark Amber"
     }

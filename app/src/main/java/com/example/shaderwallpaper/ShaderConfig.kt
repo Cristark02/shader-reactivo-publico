@@ -18,13 +18,19 @@ data class ShaderFloatParam(
  *   [value].
  * @param tinte si no es un color, sino un tono y una saturación.
  * @param acento las paletas le dan un color vivo entero, aunque de fábrica sea blanco («sin teñir»).
+ * @param papel cuál de los tres colores de una paleta le toca. Null: por orden.
+ * @param papelOscuro lo mismo en la segunda pestaña. Null: igual que [papel].
+ * @param gamma si el shader aclara los colores al final, la potencia que lo compensa en las paletas.
  */
 data class ShaderColorParam(
     val value: Color,
     val defaultValue: Color = value,
     val oscuro: Color? = null,
     val tinte: Tinte? = null,
-    val acento: Boolean = false
+    val acento: Boolean = false,
+    val papel: Papel? = null,
+    val papelOscuro: Papel? = null,
+    val gamma: Float = 1f
 ) {
     val personalizado: Boolean get() = value != defaultValue
 }

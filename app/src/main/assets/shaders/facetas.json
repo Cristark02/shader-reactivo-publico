@@ -15,11 +15,13 @@
     },
     "shadow_color": {
       "type": "color",
+      "role": "second",
       "default": "#5E4D47",
       "description": "Shadow"
     },
     "shine_color": {
       "type": "color",
+      "role": "main",
       "default": "#AD9698",
       "description": "Shine"
     }

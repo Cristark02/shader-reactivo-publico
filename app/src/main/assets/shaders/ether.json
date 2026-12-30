@@ -14,11 +14,13 @@
     },
     "base_color": {
       "type": "color",
+      "role": "second", "role_dark": "main",
       "default": "#1A4D66",
       "description": "Shadows"
     },
     "shine_color": {
       "type": "color",
+      "role": "main", "role_dark": "accent",
       "default": "#FF8099",
       "description": "Highlights"
     }

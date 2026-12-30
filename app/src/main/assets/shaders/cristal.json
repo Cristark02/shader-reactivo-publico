@@ -16,16 +16,19 @@
     },
     "background_color": {
       "type": "color",
+      "role": "second",
       "default": "#FFB3E6",
       "description": "Background"
     },
     "core_color": {
       "type": "color",
+      "role": "accent",
       "default": "#FF1A99",
       "description": "Crystal, center"
     },
     "outer_color": {
       "type": "color",
+      "role": "main",
       "default": "#0099FF",
       "description": "Crystal, outside"
     }

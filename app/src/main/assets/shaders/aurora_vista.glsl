@@ -57,7 +57,14 @@ void main() {
 
     vec3 fondo = mix(color1, color2, uv.y * (0.5 + 0.5 * sin(t * 0.3)));
     vec3 luz = color3;
-    if (u_dark > 0.0) luz *= mix(vec3(1.0), paleta(uv.x + t / 3.0), u_dark);
+    if (u_dark > 0.0) {
+        // Con luz blanca, todos los colores del original. Si se elige un color, manda él
+        vec3 cambia = paleta(uv.x + t / 3.0);
+        float alto = max(max(color3.r, color3.g), max(color3.b, 0.001));
+        float vivo = 1.0 - pow(min(min(color3.r, color3.g), color3.b) / alto, 6.0);
+        cambia = mix(cambia, vec3(max(max(cambia.r, cambia.g), cambia.b)), vivo);
+        luz *= mix(vec3(1.0), cambia, u_dark);
+    }
 
     // Noche en modo claro: el mismo fondo, casi negro, y cortinas del color de abajo (verde
     // azulado). En modo oscuro el fondo ya es negro y manda la luz que cambia de color

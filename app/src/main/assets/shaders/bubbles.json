@@ -22,16 +22,19 @@
     },
     "color1": {
       "type": "color",
+      "role": "main",
       "default": "#F04D00",
       "description": "Primary bubble color"
     },
     "color2": {
       "type": "color",
+      "role": "second",
       "default": "#1A66CC",
       "description": "Secondary bubble color"
     },
     "color3": {
       "type": "color",
+      "role": "accent",
       "default": "#CC1A66",
       "description": "Tertiary bubble color"
     }

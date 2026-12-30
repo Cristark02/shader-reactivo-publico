@@ -50,10 +50,10 @@ vec3 spectrum(float n) {
 }
 
 #define FUERZA_TINTE 1.5
-// Tiñe un arcoíris con el color elegido. Blanco: nada. Pálido: lo colorea. Vivo: todo de ese color
+// Tiñe un arcoíris con el color elegido. Blanco: nada. Casi blanco: lo colorea. Los demás: todo de ese color
 void filtro(vec3 color, out vec3 deja, out vec3 pone) {
     float alto = max(max(color.r, color.g), max(color.b, 0.001));
-    float vivo = 1.0 - min(min(color.r, color.g), color.b) / alto;
+    float vivo = 1.0 - pow(min(min(color.r, color.g), color.b) / alto, 6.0);
     deja = color * (1.0 - vivo);
     pone = color * (vivo * FUERZA_TINTE / 3.0);
 }

@@ -126,4 +126,81 @@ class PaletasTest {
             assertEquals(brillo(Color(0xFF17181B)), brillo(colores.getValue("b")), 0.01f)
         }
     }
+
+    // --- Las de tres colores (N01) ---
+
+    private val conPapeles = leer(
+        """"fondo": {"type": "color", "default": "#EEEEEE", "role": "second", "role_dark": "main"},
+            "trazo": {"type": "color", "default": "#FF0000", "role": "accent"},
+            "zona": {"type": "color", "default": "#FF0000", "role": "blend"}""",
+        """"dark": {"colors": {"fondo": "#101010", "trazo": "#400000", "zona": "#100000"}}"""
+    )
+
+    @Test
+    fun `estan las 24, cinco grupos de cuatro y las cuatro de siempre`() {
+        assertEquals(24, Paleta.entries.size)
+        GrupoPaletas.entries.forEach { assertEquals(it.name, 4, it.paletas.size) }
+        assertEquals(
+            listOf(Paleta.ORIGINAL, Paleta.AERO, Paleta.DORFIC, Paleta.NOCHE), GrupoPaletas.BASICAS.paletas
+        )
+        (Paleta.entries - GrupoPaletas.BASICAS.paletas.toSet()).forEach {
+            assertEquals(it.name, 3, it.claros.size)
+            assertEquals(it.name, 3, it.oscuros.size)
+        }
+    }
+
+    @Test
+    fun `cada color recibe el de su papel, y puede cambiar en oscuro`() {
+        val claro = conPapeles.conPaleta(Paleta.AZUL, false).colores(false)
+        assertEquals(Color(0xFF1B3F8F), claro["fondo"])
+        assertEquals(Color(0xFF8FD3FF), claro["trazo"])
+        assertEquals(mezcla(Color(0xFF2F6FDE), Color(0xFF8FD3FF), 0.35f), claro["zona"])
+        val zonaClara = conPapeles.conPaleta(Paleta.HIELO, false).colores(false).getValue("zona")
+        assertEquals("con tope, para que se lean los iconos", 0.6f, brillo(zonaClara), 0.01f)
+        val oscuro = conPapeles.conPaleta(Paleta.AZUL, true).colores(true)
+        assertEquals(Color(0xFF16336B), oscuro["fondo"])
+        assertEquals(Color(0xFF4C8DFF), oscuro["trazo"])
+    }
+
+    @Test
+    fun `sin papel van por orden, y un papel desconocido se avisa`() {
+        val c = leer(
+            """"a": {"type": "color", "default": "#111111"}, "b": {"type": "color", "default": "#222222"},
+                "c": {"type": "color", "default": "#333333"}""", ""
+        ).conPaleta(Paleta.FUEGO, false).colores(false)
+        assertEquals(Paleta.FUEGO.claros, c.values.toList())
+        val avisos = mutableListOf<String>()
+        ShaderJsonParser.parseConfig(
+            "x", JSONObject("""{"variables": {"a": {"type": "color", "default": "#111111", "role": "fondo"}}}"""), "",
+            avisos::add
+        )
+        assertEquals(1, avisos.size)
+    }
+
+    @Test
+    fun `lo que ya oscurece el shader no se oscurece dos veces`() {
+        val c = leer(""""a": {"type": "color", "default": "#1C86DC", "role": "main"}""", """"dark": {}""")
+        val oscuro = c.conPaleta(Paleta.AZUL, true).colores(true).getValue("a")
+        assertEquals(0xDE / 255f, oscuro.blue, 0.01f)
+        assertEquals(tono(Color(0xFF16336B)), tono(oscuro), 2f)
+    }
+
+    @Test
+    fun `en las dos pestanas a la vez, y solo una si no hay mas`() {
+        for (config in deLaApp) for (paleta in Paleta.entries) {
+            val nuevo = config.conPaletaEnTodo(paleta)
+            val caso = "${config.shaderId} $paleta"
+            assertEquals(caso, paleta, nuevo.paletaPuesta(false))
+            if (config.reaccionPaletas != null) assertEquals(caso, paleta, nuevo.paletaPuesta(true))
+        }
+        val unica = leer(""""a": {"type": "color", "default": "#1C86DC"}""", "")
+        assertNull(unica.conPaletaEnTodo(Paleta.ROSA).colorParams.getValue("a").oscuro)
+    }
+
+    @Test
+    fun `todos los fondos dicen el papel de cada color`() {
+        for (config in deLaApp) config.colorParams.filter { it.value.tinte == null }.forEach { (clave, param) ->
+            assertTrue("${config.shaderId} $clave", param.papel != null)
+        }
+    }
 }

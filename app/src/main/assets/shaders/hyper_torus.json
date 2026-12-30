@@ -31,12 +31,14 @@
     },
     "ring_color": {
       "type": "color",
+      "role": "main",
       "default": "#FFFFFF",
       "accent": true,
       "description": "Rings (white: original colours)"
     },
     "glow_color": {
       "type": "color",
+      "role": "accent",
       "default": "#FFFFFF",
       "accent": true,
       "description": "Glow (white: original colours)"

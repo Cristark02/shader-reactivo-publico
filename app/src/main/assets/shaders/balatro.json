@@ -43,11 +43,13 @@
     },
     "primary_color": {
       "type": "color",
+      "role": "main",
       "default": "#DE443B",
       "description": "Main swirl color (Red)"
     },
     "secondary_color": {
       "type": "color",
+      "role": "second", "role_dark": "accent",
       "default": "#006BB4",
       "description": "Secondary swirl color (Blue)"
     }

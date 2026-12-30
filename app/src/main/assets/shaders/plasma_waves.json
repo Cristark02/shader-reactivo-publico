@@ -22,16 +22,19 @@
     },
     "line_color": {
       "type": "color",
+      "role": "accent",
       "default": "#FFFFFF",
       "description": "Lines"
     },
     "left_color": {
       "type": "color",
+      "role": "second", "role_dark": "main",
       "default": "#5FA6DE",
       "description": "Background, left"
     },
     "right_color": {
       "type": "color",
+      "role": "main", "role_dark": "second",
       "default": "#86C5EA",
       "description": "Background, right"
     }

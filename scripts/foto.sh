@@ -15,7 +15,7 @@
 # REAL=1 no simula nada: usa el estado de verdad del móvil.
 # APAGADAS=dark,torch apaga esas reacciones, como con sus interruptores.
 # AJUSTES=1 carga los ajustes guardados en la app, igual que hace el fondo.
-# PALETA=aero pone esa paleta ya hecha (original, aero, dorfic o noche), en claro y en oscuro.
+# PALETA=aero pone esa paleta ya hecha (aero, azul, bosque… ver Paletas.kt), en claro y en oscuro.
 # COLORES=water_color:AA0000,light_color:FFFFFF cambia colores sueltos, también en los dos.
 # ESCALA=0.5 dibuja a esa parte de la resolución en vez de a la del .json.
 # FPS=45 limita las imágenes por segundo, como el fondo.

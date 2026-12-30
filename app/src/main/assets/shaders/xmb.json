@@ -23,11 +23,13 @@
     },
     "color1": {
       "type": "color",
+      "role": "main",
       "default": "#11B5E8",
       "description": "Light blue"
     },
     "color2": {
       "type": "color",
+      "role": "second",
       "default": "#0385AD",
       "description": "Deep blue"
     }

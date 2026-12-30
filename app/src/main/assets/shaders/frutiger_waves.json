@@ -15,16 +15,19 @@
     },
     "background_color": {
       "type": "color",
+      "role": "second",
       "default": "#4796A8",
       "description": "Background"
     },
     "wave1_color": {
       "type": "color",
+      "role": "main",
       "default": "#4DB4D2",
       "description": "Wave 1"
     },
     "wave2_color": {
       "type": "color",
+      "role": "blend",
       "default": "#62C49E",
       "description": "Wave 2"
     }

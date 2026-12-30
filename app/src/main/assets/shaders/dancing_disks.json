@@ -22,16 +22,19 @@
     },
     "col1": {
         "type": "color",
+        "role": "main",
         "default": "#3778B2",
         "description": "Primary Color (Blue-ish)"
     },
     "col2": {
         "type": "color",
+        "role": "second",
         "default": "#FF544C",
         "description": "Secondary Color (Red-ish)"
     },
     "col3": {
         "type": "color",
+        "role": "accent",
         "default": "#DDE83F",
         "description": "Accent Color (Yellow-ish)"
     }

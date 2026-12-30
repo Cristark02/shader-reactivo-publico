@@ -20,6 +20,14 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.ShaderWallpaper" />
         <activity
+            android:name=".HojaPaletasActivity"
+            android:configChanges="orientation|screenSize|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.ShaderWallpaper" />
+        <activity
             android:name=".FondoActivity"
             android:configChanges="orientation|screenSize|uiMode"
             android:excludeFromRecents="true"

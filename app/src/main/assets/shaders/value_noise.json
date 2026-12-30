@@ -23,21 +23,25 @@
     },
     "color1": {
       "type": "color",
+      "role": "second", "gamma": 2.2,
       "default": "#000E52",
       "description": "Background / Deep Color"
     },
     "color2": {
       "type": "color",
+      "role": "main", "gamma": 2.2,
       "default": "#58F044",
       "description": "Primary Color"
     },
     "color3": {
       "type": "color",
+      "role": "accent", "gamma": 2.2,
       "default": "#C6039E",
       "description": "Secondary Color"
     },
     "color4": {
       "type": "color",
+      "role": "main", "gamma": 2.2,
       "default": "#0000B3",
       "description": "Highlight Color"
     }

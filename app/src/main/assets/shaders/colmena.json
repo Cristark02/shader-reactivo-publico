@@ -15,16 +15,19 @@
     },
     "border_color": {
       "type": "color",
+      "role": "second",
       "default": "#55290D",
       "description": "Border"
     },
     "cell1_color": {
       "type": "color",
+      "role": "main", "role_dark": "accent",
       "default": "#BE742A",
       "description": "Cell 1"
     },
     "cell2_color": {
       "type": "color",
+      "role": "blend", "role_dark": "main",
       "default": "#4A78B0",
       "description": "Cell 2"
     }

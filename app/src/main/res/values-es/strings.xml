@@ -116,4 +116,34 @@
         <item quantity="one">%d marcado</item>
         <item quantity="other">%d marcados</item>
     </plurals>
+    <string name="grupo_basicas">Básicas</string>
+    <string name="grupo_azules">Azules</string>
+    <string name="grupo_calidos">Cálidos</string>
+    <string name="grupo_verdes">Verdes</string>
+    <string name="grupo_rosas">Rosas y morados</string>
+    <string name="grupo_neutros">Neutros</string>
+    <string name="paleta_azul">Azul</string>
+    <string name="paleta_cielo">Cielo</string>
+    <string name="paleta_oceano">Océano</string>
+    <string name="paleta_hielo">Hielo</string>
+    <string name="paleta_atardecer">Atardecer</string>
+    <string name="paleta_melocoton">Melocotón</string>
+    <string name="paleta_fuego">Fuego</string>
+    <string name="paleta_arena">Arena</string>
+    <string name="paleta_verde">Verde</string>
+    <string name="paleta_menta">Menta</string>
+    <string name="paleta_bosque">Bosque</string>
+    <string name="paleta_lima">Lima</string>
+    <string name="paleta_rosa">Rosa</string>
+    <string name="paleta_lavanda">Lavanda</string>
+    <string name="paleta_vino">Vino</string>
+    <string name="paleta_neon">Neón</string>
+    <string name="paleta_grafito">Grafito</string>
+    <string name="paleta_cafe">Café</string>
+    <string name="paleta_perla">Perla</string>
+    <string name="paleta_tinta">Tinta</string>
+    <string name="paletas">Paletas</string>
+    <string name="paletas_con">Paletas · %1$s</string>
+    <string name="paletas_ambas">En los dos</string>
+    <string name="paletas_usar">Usar</string>
 </resources>

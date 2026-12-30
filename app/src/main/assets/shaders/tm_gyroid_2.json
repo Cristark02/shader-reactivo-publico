@@ -1,0 +1,34 @@
+{
+  "name": "TM Gyroid 2",
+  "description": "Travel through colorful 3D Structures.",
+  "author": "tubeman",
+  "credit": "«tm gyroid 2» en Shadertoy (falta el enlace)",
+  "license": "CC BY-NC-SA (por defecto en Shadertoy)",
+  "shader_path": "assets/shaders/tm_gyroid_2.glsl",
+  "tags": ["resource_intensive"],
+  "render_scale": 0.7,
+  "variables": {
+    "speed": {
+      "type": "float",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 5.0,
+      "description": "Animation speed"
+    },
+    "wall1_color": {
+      "type": "color",
+      "default": "#7B5AF3",
+      "description": "Wall 1"
+    },
+    "wall2_color": {
+      "type": "color",
+      "default": "#CA945A",
+      "description": "Wall 2"
+    }
+  },
+  "reactions": {
+    "dark": {},
+    "charging": {},
+    "torch": {}
+  }
+}

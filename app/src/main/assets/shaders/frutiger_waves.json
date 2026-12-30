@@ -1,0 +1,45 @@
+{
+  "name": "Frutiger Waves",
+  "description": "Translucent aqua and mint waves rolling slowly under a soft, clean sky.",
+  "author": "HaleyHalcyon",
+  "credit": "https://www.shadertoy.com/view/NXjSDc",
+  "license": "CC BY-NC-SA (por defecto en Shadertoy)",
+  "shader_path": "assets/shaders/frutiger_waves.glsl",
+  "variables": {
+    "speed": {
+      "type": "float",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 3.0,
+      "description": "Animation speed"
+    },
+    "background_color": {
+      "type": "color",
+      "default": "#4796A8",
+      "description": "Background"
+    },
+    "wave1_color": {
+      "type": "color",
+      "default": "#4DB4D2",
+      "description": "Wave 1"
+    },
+    "wave2_color": {
+      "type": "color",
+      "default": "#62C49E",
+      "description": "Wave 2"
+    }
+  },
+  "reactions": {
+    "dark": {
+      "colors": {
+        "background_color": "#0A1C3A",
+        "wave1_color": "#1F6BA6",
+        "wave2_color": "#1C8F8C"
+      }
+    },
+    "charging": {"rate": 1.3},
+    "battery": {},
+    "torch": {},
+    "unlock": {}
+  }
+}

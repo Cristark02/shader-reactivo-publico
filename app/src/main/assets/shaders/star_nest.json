@@ -1,0 +1,24 @@
+{
+  "name": "Star Nest",
+  "description": "A 3D volumetric space travel shader.",
+  "author": "Pablo Roman Andrioli (Kali)",
+  "credit": "https://www.shadertoy.com/view/XlfGRj",
+  "license": "MIT",
+  "render_scale": 0.65,
+  "variables": {
+    "speed": {
+      "type": "float",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 5.0,
+      "description": "Flight speed"
+    }
+  },
+  "shader_path": "assets/shaders/star_nest.glsl",
+  "tags": ["resource_intensive"],
+  "reactions": {
+    "night": {},
+    "charging": {"rate": 2.5},
+    "unlock": {}
+  }
+}

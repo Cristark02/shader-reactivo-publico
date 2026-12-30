@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generado por scripts/icono.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M27.01,54.86A27,27 0 0 1 80.85,51.19C77.86,52.46 74.87,54.19 71.88,55.32C68.89,56.44 65.90,56.89 62.91,56.38C59.92,55.87 56.92,54.44 53.93,52.97C50.94,51.50 47.95,50.09 44.96,49.60C41.97,49.12 38.98,49.59 35.99,50.73C33.00,51.88 30.00,53.61 27.01,54.86Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="27" android:endX="0" android:endY="57"
+                android:startColor="#FFD166" android:endColor="#FF7A59" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M27.41,58.69C30.39,57.40 33.36,55.69 36.34,54.60C39.31,53.51 42.29,53.11 45.27,53.65C48.24,54.19 51.22,55.63 54.19,57.10C57.17,58.56 60.15,59.94 63.12,60.41C66.10,60.88 69.07,60.39 72.05,59.25C75.02,58.11 78.00,56.39 80.98,55.14A27,27 0 0 1 79.08,63.99C76.34,65.29 73.59,66.78 70.84,67.68C68.10,68.58 65.35,68.84 62.61,68.32C59.86,67.80 57.11,66.53 54.37,65.18C51.62,63.83 48.87,62.47 46.13,61.83C43.38,61.19 40.63,61.30 37.89,62.09C35.14,62.89 32.39,64.33 29.65,65.66A27,27 0 0 1 27.41,58.69Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="53" android:endX="0" android:endY="69"
+                android:startColor="#7BE8E0" android:endColor="#35B6D9" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M31.42,68.80C33.90,67.58 36.39,66.41 38.87,65.83C41.36,65.25 43.85,65.27 46.33,65.88C48.82,66.49 51.31,67.68 53.79,68.90C56.28,70.12 58.77,71.34 61.25,72.01C63.74,72.68 66.23,72.78 68.71,72.26C71.20,71.74 73.69,70.62 76.17,69.41A27,27 0 0 1 31.42,68.80Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="65" android:endX="0" android:endY="81"
+                android:startColor="#3F8CFF" android:endColor="#5B4BE0" />
+        </aapt:attr>
+    </path>
+</vector>

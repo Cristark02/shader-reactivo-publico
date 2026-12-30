@@ -1,0 +1,34 @@
+{
+  "name": "Atmospheric Scattering",
+  "description": "Realistic atmospheric scattering rendering.",
+  "author": "gltracy",
+  "credit": "https://www.shadertoy.com/view/lslXDr",
+  "license": "CC BY-NC-SA (por defecto en Shadertoy)",
+  "shader_path": "assets/shaders/atmospheric_scattering.glsl",
+  "tags": ["resource_intensive"],
+  "render_scale": 0.5,
+  "variables": {
+    "speed": {
+      "type": "float",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 5.0,
+      "description": "Sun sway speed"
+    },
+    "scale": {
+      "type": "float",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "description": "Planet size"
+    }
+  },
+  "reactions": {
+    "night": {},
+    "sun": {},
+    "charging": {},
+    "battery": {},
+    "torch": {},
+    "unlock": {}
+  }
+}

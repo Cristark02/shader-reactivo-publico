@@ -1,0 +1,51 @@
+{
+  "name": "Aurora Vista",
+  "description": "Soft curtains of light over flowing lines. Green by day, black with shifting light in dark mode. Originals by bank84 and SliweQ.",
+  "author": "SliweQ, sobre las ondas de bank84",
+  "credit": "https://www.shadertoy.com/view/3Xl3DN https://www.shadertoy.com/view/mlGXRc",
+  "license": "CC BY-NC-SA (por defecto en Shadertoy)",
+  "shader_path": "assets/shaders/aurora_vista.glsl",
+  "variables": {
+    "speed": {
+      "type": "float",
+      "default": 0.5,
+      "min": 0.05,
+      "max": 2.0,
+      "description": "Wave speed"
+    },
+    "glow": {
+      "type": "float",
+      "default": 0.35,
+      "min": 0.0,
+      "max": 1.0,
+      "description": "Brightness of the lines at the bottom, behind the icons"
+    },
+    "color1": {
+      "type": "color",
+      "default": "#20988C",
+      "description": "Background, bottom"
+    },
+    "color2": {
+      "type": "color",
+      "default": "#308C3E",
+      "description": "Background, top"
+    },
+    "color3": {
+      "type": "color",
+      "default": "#80F827",
+      "description": "Light"
+    }
+  },
+  "reactions": {
+    "dark": {
+      "colors": {
+        "color1": "#000000",
+        "color2": "#000000",
+        "color3": "#FFFFFF"
+      }
+    },
+    "night": {},
+    "charging": {"rate": 1.4},
+    "torch": {}
+  }
+}

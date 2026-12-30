@@ -1,0 +1,35 @@
+{
+  "name": "Glossy Gradients",
+  "description": "Slow, glossy folds of colour, like lacquer or silk. Original by Peace.",
+  "author": "Peace",
+  "credit": "https://www.shadertoy.com/view/lX2GDR",
+  "license": "CC BY-NC-SA (por defecto en Shadertoy)",
+  "shader_path": "assets/shaders/glossy_gradients.glsl",
+  "variables": {
+    "speed": {
+      "type": "float",
+      "default": 0.4,
+      "min": 0.05,
+      "max": 2.0,
+      "description": "Flow speed"
+    },
+    "softness": {
+      "type": "float",
+      "default": 0.35,
+      "min": 0.0,
+      "max": 1.0,
+      "description": "Pulls the colours towards their average, so icons stay readable"
+    },
+    "tint": {
+      "type": "tint",
+      "hue": 220,
+      "hue_dark": 235,
+      "description": "Hue and saturation"
+    }
+  },
+  "reactions": {
+    "dark": {},
+    "charging": {"rate": 1.6},
+    "torch": {}
+  }
+}

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- Exportada para abrirla con `adb`. El permiso DUMP lo tiene adb, pero no otras apps. -->
+        <activity
+            android:name=".PruebaShaderActivity"
+            android:configChanges="orientation|screenSize|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.ShaderWallpaper" />
+        <activity
+            android:name=".MedidaActivity"
+            android:configChanges="orientation|screenSize|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.ShaderWallpaper" />
+        <activity
+            android:name=".FondoActivity"
+            android:configChanges="orientation|screenSize|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.ShaderWallpaper" />
+        <activity
+            android:name=".ImportarPruebaActivity"
+            android:configChanges="uiMode"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
+            android:theme="@style/Theme.ShaderWallpaper" />
+    </application>
+
+</manifest>

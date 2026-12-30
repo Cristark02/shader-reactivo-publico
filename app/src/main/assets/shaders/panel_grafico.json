@@ -1,0 +1,46 @@
+{
+  "name": "Panel gráfico",
+  "description": "Calm graphic panels with slats, rosettes, arrows and dots drifting upwards.",
+  "author": "yasuo",
+  "credit": "https://www.shadertoy.com/view/XcBGDK",
+  "license": "CC BY-NC-SA (por defecto en Shadertoy)",
+  "shader_path": "assets/shaders/panel_grafico.glsl",
+  "variables": {
+    "speed": {
+      "type": "float",
+      "default": 0.25,
+      "min": 0.05,
+      "max": 1.5,
+      "description": "Animation speed"
+    },
+    "contrast": {
+      "type": "float",
+      "default": 0.4,
+      "min": 0.1,
+      "max": 1.0,
+      "description": "Contrast of the strokes"
+    },
+    "background_color": {
+      "type": "color",
+      "default": "#C3C5C8",
+      "description": "Background"
+    },
+    "stroke_color": {
+      "type": "color",
+      "default": "#F26A12",
+      "description": "Strokes"
+    }
+  },
+  "reactions": {
+    "dark": {
+      "colors": {
+        "background_color": "#050506",
+        "stroke_color": "#8C9097"
+      }
+    },
+    "charging": {},
+    "battery": {},
+    "torch": {},
+    "unlock": {}
+  }
+}

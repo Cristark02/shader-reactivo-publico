@@ -1,0 +1,24 @@
+{
+  "name": "Northern Lights",
+  "description": "Realistic Aurora Borealis simulation.",
+  "author": "nimitz",
+  "credit": "https://www.shadertoy.com/view/XtGGRt",
+  "license": "CC BY-NC-SA 3.0",
+  "render_scale": 0.4,
+  "variables": {
+    "speed": {
+      "type": "float",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 10.0,
+      "description": "Simulation speed"
+    }
+  },
+  "reactions": {
+    "night": {"off": 1},
+    "charging": {"rate": 1.3},
+    "torch": {}
+  },
+  "shader_path": "assets/shaders/auroras.glsl",
+  "tags": ["resource_intensive"]
+}

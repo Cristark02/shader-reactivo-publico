@@ -1,0 +1,45 @@
+{
+  "name": "Cristal",
+  "description": "A glass crystal, different every time you unlock, with a slow gleam across it.",
+  "author": "Hyeve",
+  "credit": "https://www.shadertoy.com/view/flfyRS",
+  "license": "licencia sin confirmar",
+  "shader_path": "assets/shaders/cristal.glsl",
+  "still_path": "assets/shaders/cristal_quieto.glsl",
+  "variables": {
+    "speed": {
+      "type": "float",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 3.0,
+      "description": "Speed of the gleam and the sway"
+    },
+    "background_color": {
+      "type": "color",
+      "default": "#FFB3E6",
+      "description": "Background"
+    },
+    "core_color": {
+      "type": "color",
+      "default": "#FF1A99",
+      "description": "Crystal, center"
+    },
+    "outer_color": {
+      "type": "color",
+      "default": "#0099FF",
+      "description": "Crystal, outside"
+    }
+  },
+  "reactions": {
+    "dark": {
+      "colors": {
+        "background_color": "#150A26",
+        "core_color": "#D81584",
+        "outer_color": "#1C5FC4"
+      }
+    },
+    "charging": {},
+    "torch": {},
+    "unlock": {}
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Facetas",
+  "description": "Folded facets with a soft sheen sliding across them.",
+  "author": "wormtilda",
+  "credit": "https://www.shadertoy.com/view/4cdyDr",
+  "license": "CC BY-NC-SA (por defecto en Shadertoy)",
+  "shader_path": "assets/shaders/facetas.glsl",
+  "variables": {
+    "speed": {
+      "type": "float",
+      "default": 0.35,
+      "min": 0.05,
+      "max": 1.5,
+      "description": "Animation speed"
+    },
+    "shadow_color": {
+      "type": "color",
+      "default": "#5E4D47",
+      "description": "Shadow"
+    },
+    "shine_color": {
+      "type": "color",
+      "default": "#AD9698",
+      "description": "Shine"
+    }
+  },
+  "reactions": {
+    "dark": {
+      "colors": {
+        "shadow_color": "#17181B",
+        "shine_color": "#4C515B"
+      }
+    },
+    "charging": {},
+    "battery": {},
+    "torch": {},
+    "unlock": {}
+  }
+}

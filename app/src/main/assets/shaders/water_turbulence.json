@@ -1,0 +1,41 @@
+{
+  "name": "Water Turbulence",
+  "description": "A deep blue water turbulence effect. Original by David Hoskins.",
+  "author": "Dave_Hoskins, sobre un efecto de joltz0r",
+  "credit": "https://www.shadertoy.com/view/MdlXz8",
+  "license": "CC BY-NC-SA (por defecto en Shadertoy)",
+  "shader_path": "assets/shaders/water_turbulence.glsl",
+  "variables": {
+    "speed": {
+      "type": "float",
+      "default": 0.5,
+      "min": 0.01,
+      "max": 0.6,
+      "description": "Flow speed"
+    },
+    "intensity": {
+      "type": "float",
+      "default": 0.005,
+      "min": 0.001,
+      "max": 0.02,
+      "description": "Ripple intensity"
+    },
+    "water_color": {
+      "type": "color",
+      "default": "#005980",
+      "description": "Water"
+    },
+    "light_color": {
+      "type": "color",
+      "default": "#FFFFFF",
+      "description": "Ripples"
+    }
+  },
+  "reactions": {
+    "night": {"colors": {"water_color": "#00050D", "light_color": "#2B4052"}, "rate": 0.45},
+    "charging": {},
+    "torch": {},
+    "unlock": {}
+  }
+}
+

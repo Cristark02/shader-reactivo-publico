@@ -1,0 +1,46 @@
+{
+  "name": "Aero",
+  "description": "Glass bubbles drifting between a blue sky and green grass, with a translucent wave. Frutiger Aero style, made for this project.",
+  "author": "Shader Reactivo",
+  "credit": "Hecho desde cero para este proyecto",
+  "license": "MIT",
+  "shader_path": "assets/shaders/aero.glsl",
+  "variables": {
+    "speed": {
+      "type": "float",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 3.0,
+      "description": "Movement speed"
+    },
+    "bubbles": {
+      "type": "float",
+      "default": 7.0,
+      "min": 5.0,
+      "max": 8.0,
+      "description": "Number of glass bubbles"
+    },
+    "color1": {
+      "type": "color",
+      "default": "#1C86DC",
+      "description": "Sky"
+    },
+    "color2": {
+      "type": "color",
+      "default": "#4FA81E",
+      "description": "Grass"
+    },
+    "color3": {
+      "type": "color",
+      "default": "#FFFFFF",
+      "description": "Light"
+    }
+  },
+  "reactions": {
+    "night": {},
+    "sun": {},
+    "charging": {"rate": 1.3},
+    "torch": {},
+    "unlock": {"rate": 10}
+  }
+}

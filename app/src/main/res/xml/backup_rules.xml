@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 y anteriores. La ubicación no sale del móvil: ver UbicacionMovil -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="ubicacion.xml" />
+</full-backup-content>

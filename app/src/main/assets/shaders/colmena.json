@@ -1,0 +1,45 @@
+{
+  "name": "Colmena",
+  "description": "Honeycomb cells slowly drifting between amber and blue.",
+  "author": "wormtilda",
+  "credit": "https://www.shadertoy.com/view/4cdyR7",
+  "license": "CC BY-NC-SA (por defecto en Shadertoy)",
+  "shader_path": "assets/shaders/colmena.glsl",
+  "variables": {
+    "speed": {
+      "type": "float",
+      "default": 0.25,
+      "min": 0.05,
+      "max": 1.5,
+      "description": "Animation speed"
+    },
+    "border_color": {
+      "type": "color",
+      "default": "#55290D",
+      "description": "Border"
+    },
+    "cell1_color": {
+      "type": "color",
+      "default": "#BE742A",
+      "description": "Cell 1"
+    },
+    "cell2_color": {
+      "type": "color",
+      "default": "#4A78B0",
+      "description": "Cell 2"
+    }
+  },
+  "reactions": {
+    "dark": {
+      "colors": {
+        "border_color": "#0D0A08",
+        "cell1_color": "#E8962E",
+        "cell2_color": "#4A7FC4"
+      }
+    },
+    "charging": {},
+    "battery": {},
+    "torch": {},
+    "unlock": {}
+  }
+}

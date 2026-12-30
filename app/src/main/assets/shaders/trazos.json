@@ -1,0 +1,44 @@
+{
+  "name": "Trazos",
+  "description": "Interlaced angular strokes drifting slowly, shifting from maroon to orange.",
+  "author": "MakiXx",
+  "credit": "https://www.shadertoy.com/view/ddKfR1",
+  "license": "CC BY-NC-SA (por defecto en Shadertoy)",
+  "shader_path": "assets/shaders/trazos.glsl",
+  "variables": {
+    "speed": {
+      "type": "float",
+      "default": 0.3,
+      "min": 0.05,
+      "max": 1.5,
+      "description": "Animation speed"
+    },
+    "background_color": {
+      "type": "color",
+      "default": "#EFE0C8",
+      "description": "Background"
+    },
+    "cold_color": {
+      "type": "color",
+      "default": "#7A2340",
+      "description": "Cold tone"
+    },
+    "warm_color": {
+      "type": "color",
+      "default": "#EE7A22",
+      "description": "Warm tone"
+    }
+  },
+  "reactions": {
+    "dark": {
+      "colors": {
+        "background_color": "#120F18",
+        "cold_color": "#241F31",
+        "warm_color": "#E66100"
+      }
+    },
+    "charging": {},
+    "torch": {},
+    "unlock": {}
+  }
+}

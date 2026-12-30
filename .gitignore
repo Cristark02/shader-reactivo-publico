@@ -1,0 +1,25 @@
+# Gradle
+.gradle/
+.kotlin/
+build/
+
+# Configuración local de cada ordenador
+local.properties
+
+# Android Studio
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Firmas: nunca se suben
+*.jks
+*.keystore
+
+# Sistema y registros
+.DS_Store
+*.log
+
+# Capturas de scripts/foto.sh
+/capturas/

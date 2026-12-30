@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de la ficha de créditos. Solo están en la versión pública. -->
+<resources>
+    <string name="credito_autor">Autor: %s</string>
+    <string name="credito_origen">Origen: %s</string>
+    <string name="credito_licencia">Licencia: %s</string>
+</resources>

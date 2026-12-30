@@ -116,7 +116,4 @@
         <item quantity="one">%d marcado</item>
         <item quantity="other">%d marcados</item>
     </plurals>
-    <string name="credito_autor">Autor: %s</string>
-    <string name="credito_origen">Origen: %s</string>
-    <string name="credito_licencia">Licencia: %s</string>
 </resources>

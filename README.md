@@ -19,6 +19,26 @@ Aquí se añaden las reacciones al móvil, «Mi lista», las paletas, la importa
 ## Instalarla
 Descarga el `.apk` de [Releases](https://github.com/Cristark02/shader-reactivo-publico/releases/latest) y ábrelo en el móvil (Android 7.0 o posterior). Android pedirá permiso para instalar apps de fuera de Play Store. Después, abre un fondo y pulsa «Poner de fondo».
 
+## Paletas
+En los colores de cada fondo, el botón «Paletas» abre un panel con 24. Al tocar una se ve en la vista previa, y no cambia nada hasta pulsar «Usar». Cada una trae colores para claro (o día) y para oscuro (o noche).
+
+| Grupo | Paletas |
+|---|---|
+| Básicas | Original, Aero, Dorfic, Noche |
+| Azules | Azul, Cielo, Océano, Hielo |
+| Cálidos | Atardecer, Melocotón, Fuego, Arena |
+| Verdes | Verde, Menta, Bosque, Lima |
+| Rosas y morados | Rosa, Lavanda, Vino, Neón |
+| Neutros | Grafito, Café, Perla, Tinta |
+
+<img src="docs/capturas/paletas_panel.jpg" width="540" alt="A la izquierda, el panel de paletas con Océano elegida en el fondo Aero. A la derecha, los colores del mismo fondo con la paleta original">
+
+Balatro Swirl con las 20 que no son básicas, en claro y en oscuro:
+
+![Veinte versiones de Balatro Swirl, una por paleta, en dos filas: claro arriba y oscuro abajo](docs/capturas/paletas_balatro.jpg)
+
+Rocaille y Glossy Gradients solo giran sus colores, así que con cualquier paleta siguen teniendo varios. Con las paletas más claras, el reloj y los iconos blancos se leen peor.
+
 ## A qué reacciona cada fondo
 
 | Fondo | Noche, sol o modo oscuro | Cargador | Linterna |
@@ -56,7 +76,7 @@ Descarga el `.apk` de [Releases](https://github.com/Cristark02/shader-reactivo-p
 - Todos aparecen desde negro al encender la pantalla, van más lentos y algo más oscuros con el móvil bloqueado, y aceleran un momento al desbloquear. En diecinueve, en lugar del acelerón hay un efecto propio: una onda en el agua, nubes que se apartan, un salto entre las estrellas…
 - «—» es a propósito: en esos fondos la linterna no hace nada.
 - Se pueden importar fondos propios: un `.json` exportado de Shadertoy, un `.glsl` o un `.json` con el código dentro. Los que no traen reacciones reciben unas básicas. No valen los que usan imágenes, sonido o varios buffers. Hay una plantilla en [`docs/plantilla`](docs/plantilla/LEEME.md).
-- Todos menos Atmospheric Scattering, Northern Lights y Star Nest tienen colores propios, uno para claro (o de día) y otro para oscuro (o de noche), y cuatro paletas ya hechas: Original, Aero, Dorfic y Noche.
+- Todos menos Atmospheric Scattering, Northern Lights y Star Nest tienen colores propios, uno para claro (o de día) y otro para oscuro (o de noche), y 24 [paletas ya hechas](#paletas).
 - En el editor hay un interruptor para cada reacción y un botón para simularlas sin tocar el móvil.
 - En «Mi lista» se marcan varios fondos para que se turnen solos cada día, semana o mes.
 
